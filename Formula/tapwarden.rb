@@ -1,7 +1,7 @@
 class Tapwarden < Formula
   desc "SSH agent for Bitwarden/Vaultwarden with a Touch ID prompt on every signature"
   homepage "https://github.com/7a6163/tapwarden"
-  version "0.3.3"
+  version "0.3.4"
   license "MIT"
 
   depends_on :macos
@@ -9,11 +9,11 @@ class Tapwarden < Formula
   on_macos do
     on_arm do
       url "https://github.com/7a6163/tapwarden/releases/download/v#{version}/tapwarden-v#{version}-aarch64-apple-darwin"
-      sha256 "b2f24a1773f9117b3d8b5e0618f9c120b65ebd265de5cec12685dbb1e5bff5a8"
+      sha256 "49b22a3653240f240015e9e78444ea385553db69da54b2b3b00192f7e86a6d3a"
     end
     on_intel do
       url "https://github.com/7a6163/tapwarden/archive/refs/tags/v#{version}.tar.gz"
-      sha256 "c90936b2c6f4b0296fb61d5334c45283674264be3c7a38a73e5e335bc90039c2"
+      sha256 "daf2b39226539847de9fdeb567664a375a744e1f9ef435378abd22e36f8cb55e"
       depends_on "rust" => :build
     end
   end
