@@ -1,7 +1,7 @@
 class Tapwarden < Formula
   desc "SSH agent for Bitwarden/Vaultwarden with a Touch ID prompt on every signature"
   homepage "https://github.com/7a6163/tapwarden"
-  version "0.3.6"
+  version "0.4.0"
   license "MIT"
 
   depends_on :macos
@@ -9,11 +9,11 @@ class Tapwarden < Formula
   on_macos do
     on_arm do
       url "https://github.com/7a6163/tapwarden/releases/download/v#{version}/tapwarden-v#{version}-aarch64-apple-darwin"
-      sha256 "31a679b81c4cebf6e7fd3c0b65000d2b11b3db8d9f8edfd7e3b9a1a39402e329"
+      sha256 "b7a181216545279d7bf5f97b19f911d99de2cd9c7a721f7c9dd2e2044870222c"
     end
     on_intel do
       url "https://github.com/7a6163/tapwarden/archive/refs/tags/v#{version}.tar.gz"
-      sha256 "222228fef471ca7ca65e464d8c43992091556b603f6cdde309adcd25d9b4581a"
+      sha256 "76f96e31289c0e3b2e6dd3eb72164ba463976661ed1dcf0b9f91989abb330853"
       depends_on "rust" => :build
     end
   end
@@ -40,6 +40,9 @@ class Tapwarden < Formula
       Upgrading from 0.2.x: the agent socket moved out of $TMPDIR. Re-run
       `tapwarden start` and update IdentityAgent in ~/.ssh/config to the
       path it prints.
+
+      Upgrading from 0.3.x: requests through agent forwarding (ssh -A) are
+      now refused unless authorization.allow_forwarded is set to true.
     EOS
   end
 
